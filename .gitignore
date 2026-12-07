@@ -1,0 +1,13 @@
+# Documents sources privés (CV avec téléphone, GDD et doc technique interne)
+_sources/
+
+# Dépendances locales éventuelles
+node_modules/
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log

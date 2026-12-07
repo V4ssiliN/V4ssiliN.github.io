@@ -1,0 +1,10 @@
+{
+  "name": "vassili-nakov-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio personnel bilingue (FR/EN) de Vassili Nakov - ENSIMAG",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

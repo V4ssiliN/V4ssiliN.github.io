@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d11" />
+    <title>Vassili Nakov - Portfolio Ingénieur Informatique (ENSIMAG)</title>
+    <meta
+      name="description"
+      id="meta-description"
+      content="Portfolio de Vassili Nakov, étudiant ingénieur informatique à l'ENSIMAG (Grenoble INP, filière MMIS) : génie logiciel, données & IA, 3D temps réel et vision par ordinateur."
+    />
+
+    <!-- Open Graph / LinkedIn / Discord & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Vassili Nakov - Portfolio" />
+    <meta
+      property="og:title"
+      id="og-title"
+      content="Vassili Nakov - Portfolio Ingénieur Informatique (ENSIMAG)"
+    />
+    <meta
+      property="og:description"
+      id="og-description"
+      content="Étudiant ingénieur à l'ENSIMAG (Grenoble INP, filière MMIS) : génie logiciel bas niveau, applications 2D/3D temps réel, vision par ordinateur et ingénierie des données."
+    />
+    <meta property="og:image" content="assets/images/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Aperçu du portfolio de Vassili Nakov - ENSIMAG Grenoble INP"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      id="twitter-title"
+      content="Vassili Nakov - Portfolio Ingénieur Informatique (ENSIMAG)"
+    />
+    <meta
+      name="twitter:description"
+      id="twitter-description"
+      content="Étudiant ingénieur à l'ENSIMAG (Grenoble INP, filière MMIS) : génie logiciel bas niveau, applications 2D/3D temps réel, vision par ordinateur et ingénierie des données."
+    />
+    <meta name="twitter:image" content="assets/images/og-preview.png" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Voile de bord de défilement doux (Apple Scroll Edge Effect) -->
+    <div class="scroll-edge-veil" aria-hidden="true"></div>
+
+    <!-- Barre de navigation flottante translucide (Capsule Apple HIG) -->
+    <header class="floating-chrome" id="top">
+      <div class="chrome-capsule">
+        <a href="#overview" class="chrome-brand" aria-label="Vassili Nakov">
+          <span class="chrome-monogram" id="brand-initials">VN</span>
+          <span class="chrome-name" id="brand-name">Vassili Nakov</span>
+        </a>
+
+        <nav class="chrome-nav" id="site-nav" aria-label="Navigation principale">
+          <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
+          <a href="#overview" class="chrome-nav-link active" data-section="overview" data-nav-i18n="nav.overview">
+            <span class="nav-label" data-lang-label="fr">Présentation</span>
+            <span class="nav-label" data-lang-label="en" aria-hidden="true">Overview</span>
+          </a>
+          <a href="#projects" class="chrome-nav-link" data-section="projects" data-nav-i18n="nav.projects">
+            <span class="nav-label" data-lang-label="fr">Réalisations</span>
+            <span class="nav-label" data-lang-label="en" aria-hidden="true">Projects</span>
+          </a>
+          <a href="#experience" class="chrome-nav-link" data-section="experience" data-nav-i18n="nav.experience">
+            <span class="nav-label" data-lang-label="fr">Parcours</span>
+            <span class="nav-label" data-lang-label="en" aria-hidden="true">Experience</span>
+          </a>
+          <a href="#skills" class="chrome-nav-link" data-section="skills" data-nav-i18n="nav.skills">
+            <span class="nav-label" data-lang-label="fr">Compétences</span>
+            <span class="nav-label" data-lang-label="en" aria-hidden="true">Skills</span>
+          </a>
+          <a href="#contact" class="chrome-nav-link" data-section="contact" data-nav-i18n="nav.contact">
+            <span class="nav-label" data-lang-label="fr">Contact</span>
+            <span class="nav-label" data-lang-label="en" aria-hidden="true">Contact</span>
+          </a>
+        </nav>
+
+        <div class="chrome-controls">
+          <!-- UISegmentedControl FR / EN avec curseur physique -->
+          <div class="segmented-control lang-segmented" id="lang-segmented" role="group" aria-label="Langue">
+            <span class="segmented-thumb" id="lang-thumb" aria-hidden="true"></span>
+            <button type="button" class="segmented-btn active" data-lang="fr" aria-pressed="true">
+              FR
+            </button>
+            <button type="button" class="segmented-btn" data-lang="en" aria-pressed="false">
+              EN
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="menu-toggle"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="mobile-popover"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Popover mobile ancré à son bouton déclencheur -->
+      <div class="mobile-popover" id="mobile-popover" hidden>
+        <a href="#overview" class="mobile-nav-link" data-i18n="nav.overview">Présentation</a>
+        <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Réalisations</a>
+        <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience">Parcours</a>
+        <a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">Compétences</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+      </div>
+    </header>
+
+    <!-- Surface principale -->
+    <div class="app-stage" id="app-stage">
+      <main id="translatable-root">
+        <!-- Section Présentation + 3 Piliers d'Ingénierie cohérents -->
+        <section class="section hero-section" id="overview">
+          <div class="container">
+            <div class="hero-editorial">
+              <span class="eyebrow-pill" id="hero-eyebrow">
+                ENSIMAG - Grenoble INP · Filière MMIS
+              </span>
+
+              <h1 class="display-headline">
+                <span class="display-primary" id="hero-name">Vassili Nakov</span>
+                <span class="display-secondary" id="hero-role">Étudiant ingénieur informatique</span>
+              </h1>
+
+              <p class="hero-lead" id="hero-tagline"></p>
+              <p class="hero-body" id="hero-about"></p>
+
+              <div class="hero-actions">
+                <a href="#projects" class="apple-btn apple-btn-primary pressable">
+                  <span data-i18n="hero.viewProjects">Voir les projets</span>
+                </a>
+                <a href="#contact" class="apple-btn apple-btn-tinted pressable">
+                  <span data-i18n="hero.contactMe">Me contacter</span>
+                </a>
+                <div class="hero-social-pills" id="hero-socials"></div>
+              </div>
+            </div>
+
+            <!-- 3 Piliers d'ingénierie (homogènes : Logiciel, 3D/Vision, Data/IA) -->
+            <div class="bento-summary-grid" id="pillars-container"></div>
+          </div>
+        </section>
+
+        <!-- Section Réalisations / Projets -->
+        <section class="section" id="projects">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <p class="section-caption" data-i18n="projects.eyebrow">Réalisations</p>
+                <h2 class="section-headline" data-i18n="projects.title">Projets sélectionnés</h2>
+                <p class="section-lead" data-i18n="projects.subtitle"></p>
+              </div>
+
+              <!-- Contrôle segmenté pour filtrer les projets -->
+              <div
+                class="segmented-control filter-segmented"
+                id="project-filters"
+                role="tablist"
+                aria-label="Filtrer par domaine"
+              ></div>
+            </div>
+
+            <div class="projects-bento" id="projects-container"></div>
+          </div>
+        </section>
+
+        <!-- Section Parcours (Expériences & Formation) -->
+        <section class="section" id="experience">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <p class="section-caption" data-i18n="experience.eyebrow">Parcours</p>
+                <h2 class="section-headline" data-i18n="experience.title">Expériences & formation</h2>
+                <p class="section-lead" data-i18n="experience.subtitle"></p>
+              </div>
+            </div>
+
+            <div class="parcours-block">
+              <h3 class="sub-section-heading" data-i18n="experience.internshipsHeading">
+                Expériences professionnelles
+              </h3>
+              <div class="experience-stack" id="experience-container"></div>
+            </div>
+
+            <div class="parcours-block">
+              <h3 class="sub-section-heading" data-i18n="experience.educationHeading">
+                Formation académique
+              </h3>
+              <div class="education-bento" id="education-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Compétences & Langues (2 sous-blocs distincts et équilibrés) -->
+        <section class="section" id="skills">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <p class="section-caption" data-i18n="skills.eyebrow">Compétences</p>
+                <h2 class="section-headline" data-i18n="skills.title">Compétences & langues</h2>
+              </div>
+            </div>
+
+            <div class="parcours-block">
+              <h3 class="sub-section-heading" data-i18n="skills.techHeading">
+                Compétences techniques
+              </h3>
+              <div class="skills-bento" id="skills-container"></div>
+            </div>
+
+            <div class="parcours-block">
+              <h3 class="sub-section-heading" data-i18n="skills.languagesHeading">
+                Langues
+              </h3>
+              <div class="languages-bento" id="languages-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section class="section contact-section" id="contact">
+          <div class="container">
+            <div class="contact-surface">
+              <div class="contact-copy">
+                <p class="section-caption" data-i18n="contact.eyebrow">Contact</p>
+                <h2 class="section-headline" data-i18n="contact.title">Me contacter</h2>
+                <p class="contact-lead" data-i18n="contact.description"></p>
+                <p class="contact-address" id="contact-email-text">vass.nakov@gmail.com</p>
+              </div>
+
+              <div class="contact-controls">
+                <div class="contact-btn-row">
+                  <a href="mailto:vass.nakov@gmail.com" class="apple-btn apple-btn-primary pressable" id="contact-mailto">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="3"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span data-i18n="contact.sendEmail">Écrire un e-mail</span>
+                  </a>
+
+                  <button type="button" class="apple-btn apple-btn-secondary pressable" id="copy-email-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2.5"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span id="copy-email-label" data-i18n="contact.copyEmail">Copier l'adresse</span>
+                  </button>
+                </div>
+
+                <div class="contact-external-links" id="contact-links"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Pied de page sobre -->
+      <footer class="apple-footer">
+        <div class="container footer-row">
+          <span data-i18n="footer.builtBy">Vassili Nakov</span>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <span data-i18n="footer.school">ENSIMAG - Grenoble INP</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Toast capsule flottant -->
+    <div class="floating-toast" id="copy-toast" role="status" aria-live="polite" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="copy-toast-text">Adresse copiée dans le presse-papiers</span>
+    </div>
+
+    <!-- Feuille d'Architecture & Détails Techniques Apple -->
+    <div
+      class="sheet-layer"
+      id="case-study-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+    >
+      <div class="sheet-scrim" id="sheet-scrim"></div>
+
+      <div class="sheet-card" id="sheet-card" role="document">
+        <div class="sheet-drag-zone" id="sheet-drag-zone">
+          <div class="sheet-grabber" aria-hidden="true"></div>
+
+          <div class="sheet-top-bar">
+            <div class="sheet-meta-group">
+              <span class="pill-badge" id="modal-context"></span>
+              <span class="mono-caption" id="modal-period"></span>
+            </div>
+
+            <button
+              type="button"
+              class="sheet-close-btn pressable"
+              id="modal-close-btn"
+              aria-label="Fermer la fiche technique"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet-scroll-body" id="modal-body">
+          <header class="sheet-hero">
+            <h2 class="sheet-headline" id="modal-title"></h2>
+            <p class="sheet-subheadline" id="modal-subtitle"></p>
+          </header>
+
+          <!-- Média d'ensemble en en-tête de fiche -->
+          <div class="sheet-hero-media" id="modal-hero-media" hidden></div>
+
+          <div class="sheet-metrics-bento" id="modal-metrics"></div>
+          <div class="sheet-sections" id="modal-sections"></div>
+
+          <footer class="sheet-tech-footer">
+            <h3 class="tile-caption" data-i18n="modal.techStack">Technologies utilisées</h3>
+            <div class="chip-list" id="modal-tags"></div>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visionneuse plein écran (Lightbox) pour les captures haute résolution -->
+    <div
+      class="lightbox-layer"
+      id="media-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aperçu agrandi"
+      aria-hidden="true"
+    >
+      <div class="lightbox-scrim" id="lightbox-scrim"></div>
+      <div class="lightbox-content">
+        <button
+          type="button"
+          class="lightbox-close-btn pressable"
+          id="lightbox-close-btn"
+          aria-label="Fermer l'aperçu agrandi"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
