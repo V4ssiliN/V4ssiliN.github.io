@@ -1332,7 +1332,9 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
 
   const openResponse = isDesktopModal() ? 0.25 : 0.38;
   sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse });
-  document.getElementById("modal-close-btn").focus();
+  if (isDesktopModal()) {
+    document.getElementById("modal-close-btn")?.focus();
+  }
 }
 
 function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {

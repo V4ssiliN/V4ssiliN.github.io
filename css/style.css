@@ -1801,6 +1801,27 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
     display: block;
   }
 
+  .sheet-close-btn {
+    display: none;
+  }
+
+  .sheet-meta-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-segmented {
+    width: 100%;
+    border-radius: 1.15rem;
+    padding: 0.25rem;
+    gap: 0.15rem;
+  }
+
+  .filter-segmented .segmented-thumb,
+  .filter-segmented .segmented-btn {
+    border-radius: 0.9rem;
+  }
+
   .sheet-scroll-body {
     padding: 1.35rem 1.25rem 2.5rem;
   }
