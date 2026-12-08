@@ -1,5 +1,6 @@
 # Documents sources privés (CV avec téléphone, GDD et doc technique interne)
 _sources/
+AGENTS.md
 
 # Dépendances locales éventuelles
 node_modules/

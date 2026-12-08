@@ -165,6 +165,11 @@ button {
   outline-offset: 3px;
 }
 
+.sheet-card:focus,
+.lightbox-content:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);

@@ -817,6 +817,41 @@ const lightboxLayer = document.getElementById("media-lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function setBackgroundInert(isInert) {
+  const header = document.getElementById("top");
+  if (header) header.inert = isInert;
+  if (appStage) appStage.inert = isInert;
+}
+
+function trapFocusInContainer(event, container) {
+  if (!container) return;
+  const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) => !el.hidden && el.offsetParent !== null
+  );
+  if (focusables.length === 0) {
+    event.preventDefault();
+    container.focus({ preventScroll: true });
+    return;
+  }
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+
+  if (event.shiftKey) {
+    if (active === first || !container.contains(active) || active === container) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !container.contains(active)) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function openLightbox(src, captionText, triggerEl = null) {
   if (!src || !lightboxLayer) return;
   isLightboxOpen = true;
@@ -826,9 +861,10 @@ function openLightbox(src, captionText, triggerEl = null) {
   lightboxImg.alt = captionText || "";
   lightboxCaption.textContent = captionText || "";
 
+  if (sheetLayer) sheetLayer.inert = true;
   lightboxLayer.classList.add("is-open");
   lightboxLayer.setAttribute("aria-hidden", "false");
-  document.getElementById("lightbox-close-btn")?.focus();
+  document.getElementById("lightbox-content")?.focus({ preventScroll: true });
 }
 
 function closeLightbox() {
@@ -837,9 +873,10 @@ function closeLightbox() {
   lightboxLayer.classList.remove("is-open");
   lightboxLayer.setAttribute("aria-hidden", "true");
   lightboxImg.src = "";
+  if (sheetLayer) sheetLayer.inert = false;
 
   if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
-    lastLightboxTrigger.focus();
+    lastLightboxTrigger.focus({ preventScroll: true });
   }
 }
 
@@ -1343,6 +1380,7 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
 
   sheetLayer.classList.add("is-open");
   sheetLayer.setAttribute("aria-hidden", "false");
+  setBackgroundInert(true);
   document.body.classList.add("sheet-locked");
 
   const body = document.getElementById("modal-body");
@@ -1356,7 +1394,7 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
   const openResponse = isDesktopModal() ? 0.25 : 0.38;
   sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse });
   if (isDesktopModal()) {
-    document.getElementById("modal-close-btn")?.focus();
+    sheetCard?.focus({ preventScroll: true });
   }
 }
 
@@ -1393,8 +1431,9 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
     }
   });
 
+  setBackgroundInert(false);
   if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-    lastFocusedElement.focus();
+    lastFocusedElement.focus({ preventScroll: true });
   }
 }
 
@@ -1643,6 +1682,12 @@ function setupEventListeners() {
         closeLightbox();
       } else if (openProjectId) {
         closeCaseStudy(0);
+      }
+    } else if (event.key === "Tab") {
+      if (isLightboxOpen) {
+        trapFocusInContainer(event, document.getElementById("lightbox-content"));
+      } else if (openProjectId) {
+        trapFocusInContainer(event, sheetCard);
       }
     }
   });
