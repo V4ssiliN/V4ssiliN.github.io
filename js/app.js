@@ -1131,9 +1131,24 @@ function wireCaseMediaInteractions(rootContainer) {
     });
 
     fsBtn?.addEventListener("click", () => {
-      if (video.requestFullscreen) {
-        video.requestFullscreen().catch(() => {});
-      } else if (video.webkitRequestFullscreen) {
+      const enterWebkitFullscreen = () => {
+        if (typeof video.webkitEnterFullscreen === "function") {
+          try {
+            if (video.readyState === 0) video.load();
+            video.webkitEnterFullscreen();
+            return true;
+          } catch {
+            return false;
+          }
+        }
+        return false;
+      };
+
+      if (typeof video.requestFullscreen === "function") {
+        video.requestFullscreen().catch(() => {
+          enterWebkitFullscreen();
+        });
+      } else if (!enterWebkitFullscreen() && typeof video.webkitRequestFullscreen === "function") {
         video.webkitRequestFullscreen();
       }
     });
