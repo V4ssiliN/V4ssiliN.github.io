@@ -543,11 +543,11 @@ export const projects = [
           paragraphs: {
             fr: [
               "Réalisé en deuxième année à l'ENSIMAG au sein d'une équipe de cinq étudiants, ce projet couvre l'ensemble d'une chaîne de compilation en Java pour le langage orienté objet Deca.",
-              "J'ai travaillé sur la vérification contextuelle, la suite de tests automatisés et la génération de code assembleur dès le début de son implémentation."
+              "J'ai travaillé sur la vérification contextuelle, la suite de tests automatisés et la génération de code assembleur."
             ],
             en: [
               "Built during our second year at ENSIMAG by a five-student team, this Java project implements a multi-stage compiler for the Deca object-oriented language.",
-              "I worked on contextual verification, the automated test suite, and assembly code generation from the start of its implementation."
+              "I worked on contextual verification, the automated test suite, and assembly code generation."
             ]
           },
           bullets: {
