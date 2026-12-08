@@ -26,6 +26,7 @@ const visibleCardVideos = new Set();
 const visibleModalVideos = new Set();
 let isLightboxOpen = false;
 let lastLightboxTrigger = null;
+let isDraggingSheet = false;
 
 function isVideoSource(src) {
   return /\.(mp4|webm|ogg)(\?.*)?$/i.test(src || "");
@@ -1450,12 +1451,17 @@ function setupSheetGestures() {
   let hasPassedHysteresis = false;
 
   dragZone.addEventListener("pointerdown", (e) => {
-    if (isDesktopModal()) return;
+    if (isDesktopModal() || !openProjectId) return;
     if (e.target.closest("button")) return;
-    if (activePointerId !== null) return;
+    if (activePointerId !== null && dragZone.hasPointerCapture?.(activePointerId)) return;
 
     activePointerId = e.pointerId;
-    dragZone.setPointerCapture(e.pointerId);
+    isDraggingSheet = true;
+    try {
+      dragZone.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignorer si la capture échoue
+    }
 
     sheetSpringY.stop();
     grabStartY = e.clientY;
@@ -1483,26 +1489,44 @@ function setupSheetGestures() {
   const finishSheetDrag = (e) => {
     if (e.pointerId !== activePointerId) return;
     activePointerId = null;
+    isDraggingSheet = false;
 
-    if (!hasPassedHysteresis) return;
+    try {
+      if (dragZone.hasPointerCapture?.(e.pointerId)) {
+        dragZone.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignorer
+    }
+
+    if (!openProjectId) return;
+
+    if (!hasPassedHysteresis) {
+      if (Math.abs(sheetSpringY.value) > 0.5) {
+        sheetSpringY.animateTo(0, { damping: 0.9, response: 0.3 });
+      }
+      return;
+    }
 
     const { vy } = tracker.getVelocity();
-    const projectedY = sheetSpringY.value + projectMomentum(vy, 0.996);
+    const safeVy = Number.isFinite(vy) ? vy : 0;
+    const projectedY = sheetSpringY.value + projectMomentum(safeVy, 0.996);
     const dismissThreshold = getSheetHeight() * 0.32;
 
-    if (projectedY > dismissThreshold || vy > 520) {
-      closeCaseStudy(vy);
+    if (projectedY > dismissThreshold || safeVy > 520) {
+      closeCaseStudy(safeVy);
     } else {
       sheetSpringY.animateTo(0, {
         damping: 0.88,
         response: 0.34,
-        velocity: vy
+        velocity: safeVy
       });
     }
   };
 
   dragZone.addEventListener("pointerup", finishSheetDrag);
   dragZone.addEventListener("pointercancel", finishSheetDrag);
+  dragZone.addEventListener("lostpointercapture", finishSheetDrag);
 }
 
 /* ==========================================================================
@@ -1703,7 +1727,7 @@ function setupEventListeners() {
   window.addEventListener("resize", () => {
     syncAllOverlays(false);
     if (openProjectId) {
-      sheetSpringY.set(0, 0);
+      if (!isDraggingSheet) sheetSpringY.set(0, 0);
     } else {
       sheetSpringY.set(getModalClosedOffset(), 0);
     }
