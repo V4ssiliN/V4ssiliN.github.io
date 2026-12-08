@@ -616,6 +616,188 @@ export const projects = [
     }
   },
   {
+    id: "bibliotheque-gui-c",
+    featured: false,
+    category: "software",
+    period: {
+      fr: "Mai 2025",
+      en: "May 2025"
+    },
+    context: {
+      fr: "Projet Programmation Bas Niveau - ENSIMAG",
+      en: "Low-Level Systems Project - ENSIMAG"
+    },
+    title: {
+      fr: "Bibliothèque d'interface graphique 2D en C",
+      en: "2D Graphical User Interface Library in C"
+    },
+    summary: {
+      fr: "Développement en équipe d'une bibliothèque d'interface graphique 2D bas niveau en C : rastérisation logicielle directe sur tampon de pixels (polylignes, arcs, remplissage scanline de polygones concaves, transparence alpha, clipping), hiérarchie modulaire de widgets (cadres, boutons en relief, fenêtres toplevel redimensionnables) et moteur de placement relatif par ancres.",
+      en: "Team implementation in C of a low-level 2D GUI toolkit: direct pixel-buffer software rasterization (polylines, circular arcs, concave polygon scanline filling, alpha compositing, viewport clipping), a modular widget hierarchy (frames, 3D-beveled buttons, resizable toplevel windows), and an anchor-based relative layout engine."
+    },
+    tags: [
+      "C",
+      "2D Software Rasterizer",
+      "Scanline & Clipping",
+      "Widget Hierarchy",
+      "Layout Engine",
+      "Memory Management"
+    ],
+    image: "assets/images/gui-c-toplevel-workspace.mp4",
+    githubUrl: "",
+    demoUrl: "",
+    caseStudy: {
+      subtitle: {
+        fr: "Rastérisation logicielle sur tampon de pixels, hiérarchie orientée objet de composants en C, placement géométrique relatif et fenêtrage récursif",
+        en: "Pixel-buffer software rasterization, object-oriented widget hierarchy in C, relative geometry layout, and recursive viewport clipping"
+      },
+      heroMedia: {
+        src: "assets/images/gui-c-toplevel-workspace.mp4",
+        silent: true,
+        caption: {
+          fr: "Espace de travail rendu par la bibliothèque C : redimensionnement d'une fenêtre toplevel avec découpage (clipping) temps réel des panneaux fixes, adaptation proportionnelle des boutons ancrés, déplacement de fenêtre et bascule d'état de relief.",
+          en: "Desktop workspace rendered by the C library: live toplevel window resizing with real-time child panel clipping, proportional reflow of anchored buttons, window dragging, and 3D button relief toggling."
+        }
+      },
+      metrics: [
+        {
+          value: "32-bit ARGB",
+          label: {
+            fr: "Rastérisation logicielle directe en mémoire avec composition alpha",
+            en: "Direct in-memory software rasterization with alpha compositing"
+          }
+        },
+        {
+          value: "Scanline",
+          label: {
+            fr: "Remplissage de polygones concaves, polylignes tous octants & arcs",
+            en: "Concave polygon scanline filling, all-octant polylines & arcs"
+          }
+        },
+        {
+          value: "9 Ancres",
+          label: {
+            fr: "Placement géométrique hybride combinant pixels absolus et ratios relatifs",
+            en: "Hybrid geometry layout combining absolute pixels and relative ratios"
+          }
+        },
+        {
+          value: "Clipping",
+          label: {
+            fr: "Découpage rectangulaire récursif le long de l'arbre de widgets",
+            en: "Recursive rectangular viewport clipping down the widget tree"
+          }
+        }
+      ],
+      sections: [
+        {
+          title: {
+            fr: "1. Rastérisation logicielle 2D & fenêtrage (clipping)",
+            en: "1. 2D software rasterization & viewport clipping"
+          },
+          paragraphs: {
+            fr: [
+              "Réalisée en équipe en fin de première année à l'ENSIMAG, cette bibliothèque construit une pile graphique 2D directement au-dessus d'un tampon linéaire de pixels en mémoire, sans faire appel à un moteur de dessin externe.",
+              "Chaque primitive opère au niveau du pixel tout en respectant une région de découpage rectangulaire afin de confiner strictement le rendu aux zones visibles de l'écran ou des conteneurs parents."
+            ],
+            en: [
+              "Built as a first-year team project at ENSIMAG, this library implements a 2D graphical stack directly on top of a linear in-memory pixel buffer without relying on external drawing engines.",
+              "Every primitive operates at the pixel level while honoring a rectangular clipping region so rendering stays strictly confined to visible screen areas or parent containers."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Tracé en arithmétique entière de segments et polylignes couvrant l'ensemble des directions et cas particuliers (lignes horizontales, verticales, diagonales), complété par la génération paramétrique d'arcs de cercle et de contours arrondis.",
+              "Remplissage par balayage horizontal (scanline) capable de traiter des polygones concaves quelconques, couplé à une copie de surfaces avec mélange alpha (transparence) et au rendu anticrénelé de polices TrueType."
+            ],
+            en: [
+              "Integer-arithmetic line and polyline rasterization across all octants and degenerate slopes (horizontal, vertical, diagonal), paired with parametric circular arcs and rounded contours.",
+              "Horizontal scanline polygon filling supporting arbitrary concave shapes, combined with alpha-blended surface compositing and anti-aliased TrueType text blitting."
+            ]
+          },
+          media: [
+            {
+              src: "assets/images/gui-c-polygon-scanline.mp4",
+              silent: true,
+              caption: {
+                fr: "Visualisation progressive du remplissage par balayage horizontal : gestion de la concavité, superposition translucide avec mélange alpha et formes arrondies paramétriques.",
+                en: "Progressive visualization of horizontal scanline filling: concave span handling, translucent overlap with alpha blending, and parametric rounded shapes."
+              }
+            },
+            {
+              src: "assets/images/gui-c-primitives-clipping.png",
+              caption: {
+                fr: "Primitives 2D bas niveau : éventail de polylignes sur les 8 octants, arcs paramétriques et confinement strict du remplissage à une fenêtre de clipping rectangulaire.",
+                en: "Low-level 2D primitives: 8-octant polyline starburst, parametric circular arcs, and polygon fills strictly confined to a rectangular clipping region."
+              }
+            }
+          ]
+        },
+        {
+          title: {
+            fr: "2. Architecture modulaire de widgets & styles de relief",
+            en: "2. Modular widget architecture & 3D relief styling"
+          },
+          paragraphs: {
+            fr: [
+              "Au-dessus du moteur de dessin, l'interface est structurée en arbre hiérarchique de composants suivant un modèle orienté objet écrit en C : chaque famille de widgets partage un cycle de vie uniforme (allocation, configuration, dessin récursif et libération mémoire).",
+              "Trois classes complémentaires permettent de composer une interface complète : des cadres conteneurs, des boutons configurables et des fenêtres flottantes toplevel."
+            ],
+            en: [
+              "Above the rasterizer, interfaces are organized as a hierarchical component tree following an object-oriented model in C, where each widget family shares a uniform lifecycle (allocation, configuration, recursive rendering, and memory cleanup).",
+              "Three core widget classes compose complete desktop views: container frames, configurable buttons, and floating toplevel windows."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Personnalisation visuelle des composants : états de relief 3D (relevé, enfoncé ou plat), épaisseur des bordures, rayon d'arrondi des coins, couleurs et étiquettes textuelles.",
+              "Fenêtres toplevel autonomes dotées d'une barre de titre, d'un bouton de fermeture et d'une poignée de redimensionnement, pouvant imbriquer récursivement des panneaux et sous-fenêtres."
+            ],
+            en: [
+              "Configurable visual styling across components: 3D relief states (raised, sunken, or flat), border thickness, corner radius, color palettes, and text labels.",
+              "Self-contained toplevel windows featuring a title bar, close button, and resize grip, capable of recursively nesting panels and child windows."
+            ]
+          },
+          media: [
+            {
+              src: "assets/images/gui-c-buttons-reliefs.png",
+              caption: {
+                fr: "Galerie de composants rendus par la bibliothèque : reliefs relevé/enfoncé/plat, rayons d'arrondi variables, bordures biseautées, puits imbriqués et sous-fenêtre toplevel.",
+                en: "Component gallery rendered by the library: raised/sunken/flat reliefs, variable corner radii, beveled borders, nested wells, and a child toplevel window."
+              }
+            }
+          ]
+        },
+        {
+          title: {
+            fr: "3. Placement géométrique relatif, découpage récursif & rigueur C",
+            en: "3. Relative layout engine, recursive clipping & C engineering"
+          },
+          paragraphs: {
+            fr: [
+              "Pour éviter un positionnement figé au pixel près, un gestionnaire de géométrie calcule dynamiquement l'emplacement écran de chaque composant à partir de coordonnées hybrides combinant décalages absolus et proportions relatives à la zone utile de son parent."
+            ],
+            en: [
+              "Rather than relying on rigid pixel coordinates, a geometry layout manager dynamically computes each widget's screen bounds from hybrid rules combining absolute pixel offsets with relative percentages of its parent's content area."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Prise en charge de 9 points d'ancrage cardinaux permettant d'épingler ou d'étirer automatiquement les contrôles enfants lors du déplacement ou du redimensionnement d'une fenêtre toplevel.",
+              "Propagation récursive des rectangles de découpage le long de la hiérarchie parent-enfant afin qu'aucun composant interne ne déborde hors des frontières de son conteneur.",
+              "Gestion manuelle rigoureuse de la mémoire dynamique en C (allocations et destructeurs dédiés par classe de composant) et développement collaboratif sous Git par branches fonctionnelles."
+            ],
+            en: [
+              "Supports 9 cardinal anchor points so child controls automatically stay pinned or stretch proportionally whenever a parent toplevel window moves or resizes.",
+              "Recursively intersects clipping rectangles down the parent-child tree so internal widgets never bleed outside their container's boundaries.",
+              "Disciplined manual memory management in C (per-class allocation and resource release hooks) combined with feature-branch Git collaboration."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
     id: "compilateur-deca",
     featured: false,
     category: "software",
@@ -636,31 +818,6 @@ export const projects = [
       en: "Team implementation of a compiler in Java for the Deca object-oriented language: lexing, parsing, static type-checking (classes, inheritance, polymorphism), assembly code generation, and an automated Git test suite."
     },
     tags: ["Java", "Compilation", "Assembly Codegen", "Git", "Automated Testing", "OOP"],
-    image: "",
-    githubUrl: "",
-    demoUrl: ""
-  },
-  {
-    id: "bibliotheque-gui-c",
-    featured: false,
-    category: "software",
-    period: {
-      fr: "Mai 2025",
-      en: "May 2025"
-    },
-    context: {
-      fr: "Projet Programmation Bas Niveau - ENSIMAG",
-      en: "Low-Level Systems Project - ENSIMAG"
-    },
-    title: {
-      fr: "Bibliothèque d'interface graphique 2D en C",
-      en: "2D Graphical User Interface Library in C"
-    },
-    summary: {
-      fr: "Écriture en C d'une bibliothèque d'interface graphique 2D : gestion manuelle de la mémoire, tracé de primitives, boucle d'événements et hiérarchie modulaire de widgets (boutons, conteneurs, fenêtres).",
-      en: "C implementation of a 2D GUI library with manual memory management, 2D drawing primitives, an event loop, and a modular widget hierarchy (buttons, layout containers, windows)."
-    },
-    tags: ["C", "2D Rendering", "Memory Management", "Event Loop", "Modular Architecture"],
     image: "",
     githubUrl: "",
     demoUrl: ""
