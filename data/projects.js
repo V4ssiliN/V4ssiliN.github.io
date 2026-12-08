@@ -462,6 +462,173 @@ export const projects = [
     }
   },
   {
+    id: "compilateur-deca",
+    featured: false,
+    category: "software",
+    period: {
+      fr: "Janvier 2026",
+      en: "January 2026"
+    },
+    context: {
+      fr: "Projet Génie Logiciel - ENSIMAG",
+      en: "Software Engineering Project - ENSIMAG"
+    },
+    title: {
+      fr: "Compilateur pour le langage orienté objet Deca",
+      en: "Compiler for the Deca Object-Oriented Language"
+    },
+    summary: {
+      fr: "Compilateur développé en Java par une équipe de cinq étudiants en cinq sprints Agile : analyse lexicale et syntaxique sous ANTLR4, vérification statique des types, de la portée et de l'héritage, génération de code cible avec contrôles à l'exécution, 248 tests automatisés et profilage énergétique.",
+      en: "Java compiler built by a five-student Agile team across five sprints: ANTLR4 lexing and parsing, static type, scope, and inheritance checking, target code generation with runtime safety guards, 248 automated test cases, and energy profiling."
+    },
+    tags: [
+      "Java",
+      "ANTLR4",
+      "Compilation",
+      "Static Analysis",
+      "JaCoCo & Testing",
+      "Agile"
+    ],
+    image: "assets/images/deca-compiler-pipeline.mp4",
+    githubUrl: "",
+    demoUrl: "",
+    caseStudy: {
+      subtitle: {
+        fr: "Chaîne de compilation complète en Java, validation automatisée multi-étapes, suivi de couverture JaCoCo et analyse d'efficience énergétique",
+        en: "Multi-stage compiler pipeline in Java, automated multi-pass validation, JaCoCo coverage tracking, and energy efficiency profiling"
+      },
+      heroMedia: {
+        src: "assets/images/deca-compiler-pipeline.mp4",
+        silent: true,
+        caption: {
+          fr: "Parcours d'un programme à travers les quatre étapes du compilateur : découpage lexical, construction de l'arbre syntaxique, vérification statique et génération de code, suivi d'un rejet anticipé sur une erreur de type.",
+          en: "Program flow across the four compiler stages: lexing, syntax tree construction, static verification, and code generation, followed by early rejection of a type mismatch."
+        }
+      },
+      metrics: [
+        {
+          value: "5 Sprints",
+          label: {
+            fr: "Développement Agile en équipe de cinq sous Git et Notion",
+            en: "Five-student Agile delivery organized with Git and Notion"
+          }
+        },
+        {
+          value: "248 Tests",
+          label: {
+            fr: "140 scénarios valides et 108 cas d'erreur automatisés sur toutes les passes",
+            en: "140 valid programs and 108 error cases automated across every pass"
+          }
+        },
+        {
+          value: "84% - 96%",
+          label: {
+            fr: "Couverture JaCoCo mesurée sur les composants principaux du compilateur",
+            en: "JaCoCo code coverage across the core compiler stages"
+          }
+        },
+        {
+          value: "RSE",
+          label: {
+            fr: "Mesure du temps de compilation, des cycles d'exécution et des accès mémoire",
+            en: "Profiling of compile time, execution cycles, and memory access ratio"
+          }
+        }
+      ],
+      sections: [
+        {
+          title: {
+            fr: "1. Chaîne de compilation & vérification statique",
+            en: "1. Multi-stage pipeline & static verification"
+          },
+          paragraphs: {
+            fr: [
+              "Réalisé en deuxième année à l'ENSIMAG au sein d'une équipe de cinq étudiants, ce projet couvre l'ensemble d'une chaîne de compilation en Java pour le langage orienté objet Deca.",
+              "J'ai travaillé principalement sur la vérification contextuelle et la suite de tests automatisés, puis contribué à la génération de code lors des derniers sprints."
+            ],
+            en: [
+              "Built during our second year at ENSIMAG by a five-student team, this Java project implements a multi-stage compiler for the Deca object-oriented language.",
+              "My main focus was contextual verification and the automated test suite, before contributing to target code generation in the later sprints."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Analyse lexicale et syntaxique sous ANTLR4 construisant un arbre syntaxique abstrait, avec une option de décompilation permettant de reconstruire le source pour valider la grammaire.",
+              "Vérification contextuelle couvrant la résolution des portées, la compatibilité des types, les règles de visibilité, les classes, les champs et l'héritage.",
+              "Génération de code cible pour expressions, structures de contrôle et objets, avec gestion contrainte du nombre de registres, vérifications d'erreurs à l'exécution et option de compilation parallèle."
+            ],
+            en: [
+              "ANTLR4 lexical and syntax analysis producing an abstract syntax tree, paired with a decompilation mode to verify parsing accuracy.",
+              "Contextual verification covering scope resolution, type compatibility, visibility rules, classes, fields, and inheritance.",
+              "Target code generation for expressions, control flow, and objects under configurable register limits, with runtime error guards and parallel multi-file compilation."
+            ]
+          }
+        },
+        {
+          title: {
+            fr: "2. Validation automatisée, couverture & travail en équipe",
+            en: "2. Automated validation, coverage & team workflow"
+          },
+          paragraphs: {
+            fr: [
+              "Le projet s'est déroulé sur cinq sprints courts avec branches fonctionnelles sous Git et suivi des tâches partagé. Pour éviter les angles morts, les tests d'une fonctionnalité étaient rédigés par un autre membre que son auteur.",
+              "Les 248 cas de test automatisés valident chaque étape indépendamment, des erreurs lexicales et syntaxiques jusqu'à l'exécution des programmes compilés et la détection des erreurs à l'exécution."
+            ],
+            en: [
+              "Development ran across five short sprints using Git feature branches and a shared task board. To catch edge cases early, tests for each feature were written by a teammate other than its author.",
+              "The 248 automated test cases validate every pass independently, from lexical and syntax errors through compiled program output and runtime error detection."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Couverture suivie sous Maven avec JaCoCo au-dessus de l'objectif de 80 % sur le cœur du compilateur : 84 % sur l'analyse lexicale et syntaxique, 90 % sur la vérification contextuelle et 96 % sur la génération de code.",
+              "Contrôles complémentaires de qualité par analyse statique intégrée au build Maven et scripts de non-régression exécutables par passe."
+            ],
+            en: [
+              "Coverage tracked under Maven with JaCoCo above our 80% target on the core pipeline: 84% on lexing and parsing, 90% on contextual verification, and 96% on code generation.",
+              "Additional quality checks through static analysis integrated into the Maven build and per-stage regression scripts."
+            ]
+          },
+          media: [
+            {
+              src: "assets/images/deca-validation-metrics.png",
+              caption: {
+                fr: "Suivi de qualité du projet : couverture de code JaCoCo par grande étape face à l'objectif de 80 % et répartition des 248 tests automatisés entre cas valides et erreurs attendues.",
+                en: "Project quality metrics: JaCoCo code coverage by compiler stage against the 80% target and breakdown of the 248 automated tests across valid programs and expected errors."
+              }
+            }
+          ]
+        },
+        {
+          title: {
+            fr: "3. Profilage énergétique & travaux d'extension",
+            en: "3. Energy profiling & multi-file extension"
+          },
+          paragraphs: {
+            fr: [
+              "En parallèle du développement fonctionnel, nous avons mené une démarche d'analyse énergétique portant à la fois sur le code produit et sur le processus de compilation et de validation.",
+              "Le projet a également donné lieu à des travaux exploratoires autour d'une extension de compilation séparée et d'édition de liens destinée aux projets multi-fichiers."
+            ],
+            en: [
+              "Alongside core compiler development, we conducted an energy analysis examining both the generated code and the compilation and testing workflow.",
+              "The team also carried out exploratory work on a separate-compilation and linking extension for multi-file projects."
+            ]
+          },
+          bullets: {
+            fr: [
+              "Script de profilage automatisé relevant le temps de compilation, le nombre d'instructions générées, les cycles d'exécution et la part d'accès mémoire afin d'orienter les choix de génération de code.",
+              "Exécution ciblée des scripts de test par étape et arrêt dès la première passe en erreur pour limiter les compilations superflues pendant le développement."
+            ],
+            en: [
+              "Automated profiling script measuring compile time, generated instruction count, execution cycles, and memory access ratio to guide code generation trade-offs.",
+              "Targeted per-stage test runs and early failure stops to avoid unnecessary recompilations during development."
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
     id: "bibliotheque-gui-c",
     featured: false,
     category: "software",
@@ -796,31 +963,6 @@ export const projects = [
         }
       ]
     }
-  },
-  {
-    id: "compilateur-deca",
-    featured: false,
-    category: "software",
-    period: {
-      fr: "Janvier 2026",
-      en: "January 2026"
-    },
-    context: {
-      fr: "Projet Génie Logiciel - ENSIMAG",
-      en: "Software Engineering Project - ENSIMAG"
-    },
-    title: {
-      fr: "Compilateur complet pour le langage Deca",
-      en: "Compiler for the Deca Object-Oriented Language"
-    },
-    summary: {
-      fr: "Développement en équipe d'un compilateur pour le langage orienté objet Deca en Java : analyse lexicale et syntaxique, vérification contextuelle des types (classes, héritage, polymorphisme), génération de code assembleur et suite de tests automatisés sous Git.",
-      en: "Team implementation of a compiler in Java for the Deca object-oriented language: lexing, parsing, static type-checking (classes, inheritance, polymorphism), assembly code generation, and an automated Git test suite."
-    },
-    tags: ["Java", "Compilation", "Assembly Codegen", "Git", "Automated Testing", "OOP"],
-    image: "",
-    githubUrl: "",
-    demoUrl: ""
   }
 
   /* =========================================================================
