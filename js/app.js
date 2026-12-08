@@ -208,6 +208,20 @@ function setupCardVideoObserver(container) {
 
 function getInitialLanguage() {
   try {
+    const urlLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+    if (urlLang === "fr" || urlLang === "en") {
+      try {
+        localStorage.setItem(STORAGE_KEY, urlLang);
+      } catch {
+        // Ignorer si localStorage indisponible
+      }
+      return urlLang;
+    }
+  } catch {
+    // Ignorer si URLSearchParams indisponible
+  }
+
+  try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "fr" || saved === "en") return saved;
   } catch {
@@ -316,6 +330,15 @@ function setLanguage(lang) {
   currentLang = lang;
   try {
     localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignorer
+  }
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", url.toString());
+    }
   } catch {
     // Ignorer
   }
