@@ -478,8 +478,8 @@ export const projects = [
       en: "Compiler for the Deca Object-Oriented Language"
     },
     summary: {
-      fr: "Compilateur développé en Java par une équipe de cinq étudiants en cinq sprints Agile : analyse lexicale et syntaxique sous ANTLR4, vérification statique des types, de la portée et de l'héritage, génération de code cible avec contrôles à l'exécution, 248 tests automatisés et profilage énergétique.",
-      en: "Java compiler built by a five-student Agile team across five sprints: ANTLR4 lexing and parsing, static type, scope, and inheritance checking, target code generation with runtime safety guards, 248 automated test cases, and energy profiling."
+      fr: "Compilateur développé en Java par une équipe de cinq étudiants en cinq sprints Agile : analyse lexicale et syntaxique sous ANTLR4, vérification statique des types, de la portée et de l'héritage, génération de code assembleur avec contrôles à l'exécution, 248 tests automatisés et profilage énergétique.",
+      en: "Java compiler built by a five-student Agile team across five sprints: ANTLR4 lexing and parsing, static type, scope, and inheritance checking, assembly code generation with runtime safety guards, 248 automated test cases, and energy profiling."
     },
     tags: [
       "Java",
@@ -489,20 +489,19 @@ export const projects = [
       "JaCoCo & Testing",
       "Agile"
     ],
-    image: "assets/images/deca-compiler-pipeline.mp4",
+    image: "assets/images/deca-compiler-ast.png",
     githubUrl: "",
     demoUrl: "",
     caseStudy: {
       subtitle: {
-        fr: "Chaîne de compilation complète en Java, validation automatisée multi-étapes, suivi de couverture JaCoCo et analyse d'efficience énergétique",
-        en: "Multi-stage compiler pipeline in Java, automated multi-pass validation, JaCoCo coverage tracking, and energy efficiency profiling"
+        fr: "Chaîne de compilation complète vers assembleur en Java, validation automatisée multi-étapes, suivi de couverture JaCoCo et analyse d'efficience énergétique",
+        en: "Multi-stage Java compiler targeting assembly, automated multi-pass validation, JaCoCo coverage tracking, and energy efficiency profiling"
       },
       heroMedia: {
-        src: "assets/images/deca-compiler-pipeline.mp4",
-        silent: true,
+        src: "assets/images/deca-compiler-ast.png",
         caption: {
-          fr: "Parcours d'un programme à travers les quatre étapes du compilateur : découpage lexical, construction de l'arbre syntaxique, vérification statique et génération de code, suivi d'un rejet anticipé sur une erreur de type.",
-          en: "Program flow across the four compiler stages: lexing, syntax tree construction, static verification, and code generation, followed by early rejection of a type mismatch."
+          fr: "Schéma simplifié de la chaîne de compilation : construction de l'arbre syntaxique abstrait à partir du source, vérification statique des types puis traduction en code assembleur.",
+          en: "Simplified view of the compiler pipeline: building the abstract syntax tree from source code, static type checking, and lowering to assembly code."
         }
       },
       metrics: [
@@ -544,23 +543,23 @@ export const projects = [
           paragraphs: {
             fr: [
               "Réalisé en deuxième année à l'ENSIMAG au sein d'une équipe de cinq étudiants, ce projet couvre l'ensemble d'une chaîne de compilation en Java pour le langage orienté objet Deca.",
-              "J'ai travaillé principalement sur la vérification contextuelle et la suite de tests automatisés, puis contribué à la génération de code lors des derniers sprints."
+              "J'ai travaillé sur la vérification contextuelle, la suite de tests automatisés et la génération de code assembleur dès le début de son implémentation."
             ],
             en: [
               "Built during our second year at ENSIMAG by a five-student team, this Java project implements a multi-stage compiler for the Deca object-oriented language.",
-              "My main focus was contextual verification and the automated test suite, before contributing to target code generation in the later sprints."
+              "I worked on contextual verification, the automated test suite, and assembly code generation from the start of its implementation."
             ]
           },
           bullets: {
             fr: [
               "Analyse lexicale et syntaxique sous ANTLR4 construisant un arbre syntaxique abstrait, avec une option de décompilation permettant de reconstruire le source pour valider la grammaire.",
               "Vérification contextuelle couvrant la résolution des portées, la compatibilité des types, les règles de visibilité, les classes, les champs et l'héritage.",
-              "Génération de code cible pour expressions, structures de contrôle et objets, avec gestion contrainte du nombre de registres, vérifications d'erreurs à l'exécution et option de compilation parallèle."
+              "Génération de code assembleur pour expressions, structures de contrôle et objets, avec gestion contrainte du nombre de registres, vérifications d'erreurs à l'exécution et option de compilation parallèle."
             ],
             en: [
               "ANTLR4 lexical and syntax analysis producing an abstract syntax tree, paired with a decompilation mode to verify parsing accuracy.",
               "Contextual verification covering scope resolution, type compatibility, visibility rules, classes, fields, and inheritance.",
-              "Target code generation for expressions, control flow, and objects under configurable register limits, with runtime error guards and parallel multi-file compilation."
+              "Assembly code generation for expressions, control flow, and objects under configurable register limits, with runtime error guards and parallel multi-file compilation."
             ]
           }
         },
@@ -588,16 +587,7 @@ export const projects = [
               "Coverage tracked under Maven with JaCoCo above our 80% target on the core pipeline: 84% on lexing and parsing, 90% on contextual verification, and 96% on code generation.",
               "Additional quality checks through static analysis integrated into the Maven build and per-stage regression scripts."
             ]
-          },
-          media: [
-            {
-              src: "assets/images/deca-validation-metrics.png",
-              caption: {
-                fr: "Suivi de qualité du projet : couverture de code JaCoCo par grande étape face à l'objectif de 80 % et répartition des 248 tests automatisés entre cas valides et erreurs attendues.",
-                en: "Project quality metrics: JaCoCo code coverage by compiler stage against the 80% target and breakdown of the 248 automated tests across valid programs and expected errors."
-              }
-            }
-          ]
+          }
         },
         {
           title: {
@@ -606,11 +596,11 @@ export const projects = [
           },
           paragraphs: {
             fr: [
-              "En parallèle du développement fonctionnel, nous avons mené une démarche d'analyse énergétique portant à la fois sur le code produit et sur le processus de compilation et de validation.",
+              "En parallèle du développement fonctionnel, nous avons mené une démarche d'analyse énergétique portant à la fois sur le code assembleur produit et sur le processus de compilation et de validation.",
               "Le projet a également donné lieu à des travaux exploratoires autour d'une extension de compilation séparée et d'édition de liens destinée aux projets multi-fichiers."
             ],
             en: [
-              "Alongside core compiler development, we conducted an energy analysis examining both the generated code and the compilation and testing workflow.",
+              "Alongside core compiler development, we conducted an energy analysis examining both the generated assembly code and the compilation and testing workflow.",
               "The team also carried out exploratory work on a separate-compilation and linking extension for multi-file projects."
             ]
           },
