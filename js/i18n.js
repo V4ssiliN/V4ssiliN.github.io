@@ -48,7 +48,7 @@ export const uiStrings = {
         "Disponible par e-mail, LinkedIn ou GitHub pour échanger autour d'un projet technique ou d'une opportunité de stage.",
       sendEmail: "Écrire un e-mail",
       copyEmail: "Copier l'adresse",
-      emailCopied: "Adresse copiée dans le presse-papiers"
+      emailCopied: "Copié"
     },
     modal: {
       closeAria: "Fermer la fiche technique",
@@ -118,7 +118,7 @@ export const uiStrings = {
         "Available by email, LinkedIn, or GitHub to discuss software engineering projects or internship opportunities.",
       sendEmail: "Send an email",
       copyEmail: "Copy address",
-      emailCopied: "Email address copied to clipboard"
+      emailCopied: "Copied"
     },
     modal: {
       closeAria: "Close technical details",

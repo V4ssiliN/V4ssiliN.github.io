@@ -290,12 +290,20 @@
                     <span data-i18n="contact.sendEmail">Écrire un e-mail</span>
                   </a>
 
-                  <button type="button" class="apple-btn apple-btn-secondary pressable" id="copy-email-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect width="14" height="14" x="8" y="8" rx="2.5"></rect>
-                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                    </svg>
-                    <span id="copy-email-label" data-i18n="contact.copyEmail">Copier l'adresse</span>
+                  <button type="button" class="apple-btn apple-btn-secondary pressable" id="copy-email-btn" aria-live="polite">
+                    <span class="copy-icon-stack" aria-hidden="true">
+                      <svg class="copy-icon-default" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2.5"></rect>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                      </svg>
+                      <svg class="copy-icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="copy-label-stack">
+                      <span class="copy-label-default" id="copy-email-label" data-i18n="contact.copyEmail">Copier l'adresse</span>
+                      <span class="copy-label-copied" data-i18n="contact.emailCopied" aria-hidden="true">Copié</span>
+                    </span>
                   </button>
                 </div>
 
@@ -314,14 +322,6 @@
           <span data-i18n="footer.school">ENSIMAG - Grenoble INP</span>
         </div>
       </footer>
-    </div>
-
-    <!-- Toast capsule flottant -->
-    <div class="floating-toast" id="copy-toast" role="status" aria-live="polite" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-      <span id="copy-toast-text">Adresse copiée dans le presse-papiers</span>
     </div>
 
     <!-- Feuille d'Architecture & Détails Techniques Apple -->

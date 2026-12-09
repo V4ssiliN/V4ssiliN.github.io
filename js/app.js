@@ -1685,24 +1685,25 @@ function setupEventListeners() {
     }
   });
 
-  // Copie rapide de l'e-mail + Toast capsule flottant
+  // Copie rapide de l'e-mail avec retour discret directement dans le bouton
   const copyBtn = document.getElementById("copy-email-btn");
-  const copyToast = document.getElementById("copy-toast");
-  const copyToastText = document.getElementById("copy-toast-text");
-  let toastTimer = null;
+  const copyLabelDefault = copyBtn?.querySelector(".copy-label-default");
+  const copyLabelCopied = copyBtn?.querySelector(".copy-label-copied");
+  let copyTimer = null;
 
-  copyBtn.addEventListener("click", async () => {
+  copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(profile.contact.email);
-      copyToastText.textContent = uiStrings[currentLang].contact.emailCopied;
-      copyToast.classList.add("visible");
-      copyToast.setAttribute("aria-hidden", "false");
+      copyBtn.classList.add("is-copied");
+      copyLabelDefault?.setAttribute("aria-hidden", "true");
+      copyLabelCopied?.setAttribute("aria-hidden", "false");
 
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        copyToast.classList.remove("visible");
-        copyToast.setAttribute("aria-hidden", "true");
-      }, 2400);
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove("is-copied");
+        copyLabelDefault?.setAttribute("aria-hidden", "false");
+        copyLabelCopied?.setAttribute("aria-hidden", "true");
+      }, 1800);
     } catch {
       window.location.href = `mailto:${profile.contact.email}`;
     }

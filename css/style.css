@@ -39,7 +39,6 @@
   --sheet-header-bg: rgba(255, 255, 255, 0.88);
   --grabber-bg: rgba(60, 60, 67, 0.26);
   --scrim-bg: rgba(0, 0, 0, 0.4);
-  --toast-bg: rgba(29, 29, 31, 0.88);
   --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   --shadow-tile: 0 2px 12px rgba(0, 0, 0, 0.035), 0 0.5px 1px rgba(0, 0, 0, 0.04);
@@ -100,7 +99,6 @@
     --sheet-header-bg: rgba(22, 24, 31, 0.88);
     --grabber-bg: rgba(235, 235, 245, 0.28);
     --scrim-bg: rgba(0, 0, 0, 0.68);
-    --toast-bg: rgba(38, 42, 54, 0.94);
     --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
     --shadow-tile: 0 4px 16px rgba(0, 0, 0, 0.28), 0 0.5px 1px rgba(0, 0, 0, 0.4);
@@ -1196,36 +1194,38 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
 }
 
 /* ==========================================================================
-   Toast Capsule Flottant
+   Retour discret de copie dans le bouton e-mail
    ========================================================================== */
 
-.floating-toast {
-  position: fixed;
-  bottom: 1.75rem;
-  left: 50%;
-  z-index: 250;
-  display: inline-flex;
+.copy-icon-stack,
+.copy-label-stack {
+  display: inline-grid;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: var(--toast-bg);
-  border: 1px solid var(--hairline-strong);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 500;
-  box-shadow: var(--shadow-chrome);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-50%, 120%, 0) scale(0.95);
-  transition: transform 260ms var(--ease-out-fluid), opacity 200ms ease;
+  justify-items: center;
 }
 
-.floating-toast.visible {
+.copy-icon-stack > svg,
+.copy-label-stack > span {
+  grid-area: 1 / 1;
+  transition: transform 180ms var(--ease-out-fluid), opacity 160ms ease;
+}
+
+.copy-icon-check,
+.copy-label-copied {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+#copy-email-btn.is-copied .copy-icon-default,
+#copy-email-btn.is-copied .copy-label-default {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+#copy-email-btn.is-copied .copy-icon-check,
+#copy-email-btn.is-copied .copy-label-copied {
   opacity: 1;
-  transform: translate3d(-50%, 0, 0) scale(1);
+  transform: scale(1);
 }
 
 /* ==========================================================================
@@ -1881,18 +1881,12 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
     transform: none !important;
     filter: none !important;
   }
-
-  .floating-toast {
-    transition: opacity 180ms ease !important;
-    transform: translateX(-50%) !important;
-  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .chrome-capsule,
   .mobile-popover,
-  .sheet-drag-zone,
-  .floating-toast {
+  .sheet-drag-zone {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -1901,10 +1895,6 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
   .mobile-popover,
   .sheet-drag-zone {
     background: var(--bg-card) !important;
-  }
-
-  .floating-toast {
-    background: #1d1d1f !important;
   }
 }
 
