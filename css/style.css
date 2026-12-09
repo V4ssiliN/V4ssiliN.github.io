@@ -138,6 +138,7 @@ body {
 
 body.sheet-locked {
   overflow: hidden;
+  overscroll-behavior-y: contain;
 }
 
 img,

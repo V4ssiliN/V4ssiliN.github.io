@@ -1452,7 +1452,7 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
   });
 
   setBackgroundInert(false);
-  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+  if (desktop && lastFocusedElement && typeof lastFocusedElement.focus === "function") {
     lastFocusedElement.focus({ preventScroll: true });
   }
 }
@@ -1470,17 +1470,12 @@ function setupSheetGestures() {
   let hasPassedHysteresis = false;
 
   dragZone.addEventListener("pointerdown", (e) => {
-    if (isDesktopModal() || !openProjectId) return;
+    if (isDesktopModal() || !openProjectId || !e.isPrimary) return;
     if (e.target.closest("button")) return;
-    if (activePointerId !== null && dragZone.hasPointerCapture?.(activePointerId)) return;
+    if (activePointerId !== null) return;
 
     activePointerId = e.pointerId;
     isDraggingSheet = true;
-    try {
-      dragZone.setPointerCapture(e.pointerId);
-    } catch {
-      // Ignorer si la capture échoue
-    }
 
     sheetSpringY.stop();
     grabStartY = e.clientY;
@@ -1491,7 +1486,7 @@ function setupSheetGestures() {
     tracker.addPoint(e.clientX, e.clientY);
   });
 
-  dragZone.addEventListener("pointermove", (e) => {
+  window.addEventListener("pointermove", (e) => {
     if (e.pointerId !== activePointerId) return;
     tracker.addPoint(e.clientX, e.clientY);
 
@@ -1509,14 +1504,6 @@ function setupSheetGestures() {
     if (e.pointerId !== activePointerId) return;
     activePointerId = null;
     isDraggingSheet = false;
-
-    try {
-      if (dragZone.hasPointerCapture?.(e.pointerId)) {
-        dragZone.releasePointerCapture(e.pointerId);
-      }
-    } catch {
-      // Ignorer
-    }
 
     if (!openProjectId) return;
 
@@ -1543,9 +1530,8 @@ function setupSheetGestures() {
     }
   };
 
-  dragZone.addEventListener("pointerup", finishSheetDrag);
-  dragZone.addEventListener("pointercancel", finishSheetDrag);
-  dragZone.addEventListener("lostpointercapture", finishSheetDrag);
+  window.addEventListener("pointerup", finishSheetDrag);
+  window.addEventListener("pointercancel", finishSheetDrag);
 }
 
 /* ==========================================================================
