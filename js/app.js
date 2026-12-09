@@ -1405,12 +1405,16 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
   if (body) body.scrollTop = 0;
 
   const closedOffset = getModalClosedOffset();
-  if (!wasAlreadyOpen && sheetSpringY.value >= closedOffset * 0.95) {
-    sheetSpringY.set(closedOffset, 0);
+  if (!wasAlreadyOpen) {
+    const startY =
+      sheetSpringY.value >= closedOffset * 0.95
+        ? closedOffset
+        : Math.max(0, sheetSpringY.value);
+    sheetSpringY.set(startY, 0);
   }
 
   const openResponse = isDesktopModal() ? 0.25 : 0.38;
-  sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse });
+  sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse, velocity: 0 });
   if (isDesktopModal()) {
     sheetCard?.focus({ preventScroll: true });
   }
@@ -1438,10 +1442,11 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
 
   const desktop = isDesktopModal();
   const targetY = desktop ? DESKTOP_CLOSED_OFFSET : getSheetHeight() + 32;
+  const clampedVelocity = desktop ? 0 : Math.min(Math.max(releaseVelocity, 0), 1800);
   sheetSpringY.animateTo(targetY, {
     damping: 1.0,
     response: desktop ? 0.18 : 0.3,
-    velocity: desktop ? 0 : releaseVelocity,
+    velocity: clampedVelocity,
     onComplete: () => {
       if (!openProjectId) {
         sheetLayer.classList.remove("is-open", "is-closing");
