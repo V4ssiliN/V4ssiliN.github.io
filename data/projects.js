@@ -63,31 +63,43 @@ export const projects = [
       },
       metrics: [
         {
-          value: "6",
+          value: {
+            fr: "6 niveaux",
+            en: "6 Levels"
+          },
           label: {
-            fr: "Niveaux cliniques progressifs à 1 ou 2 bras et amplitudes adaptées",
-            en: "Progressive clinical levels for 1 or 2 arms with adapted range of motion"
+            fr: "Parcours clinique progressif, tutoriel adaptatif et mode unilatéral à un bras",
+            en: "Progressive clinical levels, self-paced tutorial, and one-arm hemiplegia mode"
           }
         },
         {
-          value: "0 Alloc",
+          value: {
+            fr: "Vision 30 FPS",
+            en: "30 FPS Vision"
+          },
           label: {
-            fr: "Suivi webcam 30 FPS OpenCV + MediaPipe sans allocation GC",
-            en: "Zero-GC-allocation 30 FPS OpenCV + MediaPipe webcam pipeline"
+            fr: "Suivi squelettique webcam sans manette via OpenCV, MediaPipe et Sentis",
+            en: "Markerless webcam skeletal tracking powered by OpenCV, MediaPipe, and Sentis"
           }
         },
         {
-          value: "IK 3D",
+          value: {
+            fr: "IK 3D & Audio",
+            en: "3D IK & Audio"
+          },
           label: {
-            fr: "Solveur analytique 2 segments par loi des cosinus et suivi claviculaire",
-            en: "2-bone analytical IK solver using the law of cosines and clavicle tracking"
+            fr: "Solveur analytique sur l'avatar, shaders HDR et filtre sonore réactif au geste",
+            en: "Analytical arm solver, HDR shaders, and low-pass audio filter reacting to posture"
           }
         },
         {
-          value: "450 Hz - 18 kHz",
+          value: {
+            fr: "Outils Editor",
+            en: "Editor Tools"
+          },
           label: {
-            fr: "Filtre passe-bas temps réel sur la musique, sans écran d'échec",
-            en: "Real-time low-pass audio filter with no failure state"
+            fr: "Éditeur de partitions multi-niveaux avec rendu WAV et banc de poses 3D",
+            en: "Multi-level score editor with background WAV rendering and 3D pose workbench"
           }
         }
       ],
@@ -275,31 +287,43 @@ export const projects = [
       },
       metrics: [
         {
-          value: "HSM",
+          value: {
+            fr: "Physique hybride",
+            en: "Hybrid Physics"
+          },
           label: {
-            fr: "Machine à états hiérarchique commune au joueur et aux ennemis",
-            en: "Hierarchical State Machine shared by player and enemy AI"
+            fr: "Marche sans dérive sur roues tournantes, saut radial chargé et visée balistique",
+            en: "Drift-free walking on spinning wheels, charged radial jumps, and ballistic aiming"
           }
         },
         {
-          value: "Async A*",
+          value: {
+            fr: "États modulaires",
+            en: "State Hierarchy"
+          },
           label: {
-            fr: "Pathfinding aérien hors Main Thread & sauts analytiques au sol",
-            en: "Off-main-thread aerial A* & analytical ground jump links"
+            fr: "Machine à états hiérarchique partagée entre le joueur et les ennemis",
+            en: "Hierarchical state machine shared across the player and enemy AI"
           }
         },
         {
-          value: "Box-Muller",
+          value: {
+            fr: "Mode infini",
+            en: "Endless Mode"
+          },
           label: {
-            fr: "Tirage gaussien des arènes et allocation des vagues par budget",
-            en: "Gaussian arena selection and budget-based enemy wave spawning"
+            fr: "Génération procédurale des roues, arènes et vagues à difficulté progressive",
+            en: "Procedural wheel, arena, and wave generation with continuous difficulty scaling"
           }
         },
         {
-          value: "Modular 2D",
+          value: {
+            fr: "Rig 2D & Outils",
+            en: "2D Rig & Tools"
+          },
           label: {
-            fr: "Rig multi-sprites synchronisé & silhouette RenderTexture demi-résolution",
-            en: "Synchronized multi-sprite rig & half-resolution silhouette RenderTexture"
+            fr: "Personnage multi-couches synchronisé, silhouette temps réel et inspecteurs Editor",
+            en: "Synchronized multi-layer rig, real-time silhouette rendering, and custom inspectors"
           }
         }
       ],
@@ -506,31 +530,43 @@ export const projects = [
       },
       metrics: [
         {
-          value: "5 Sprints",
+          value: {
+            fr: "Java → ASM",
+            en: "Java to ASM"
+          },
           label: {
-            fr: "Développement Agile en équipe de cinq sous Git et Notion",
-            en: "Five-student Agile delivery organized with Git and Notion"
+            fr: "Chaîne complète : analyse lexicale, syntaxique, typage objet et génération assembleur",
+            en: "Full pipeline covering lexing, parsing, object type checking, and assembly generation"
           }
         },
         {
-          value: "248 Tests",
+          value: {
+            fr: "248 tests",
+            en: "248 Tests"
+          },
           label: {
-            fr: "140 scénarios valides et 108 cas d'erreur automatisés sur toutes les passes",
-            en: "140 valid programs and 108 error cases automated across every pass"
+            fr: "Programmes valides et cas d'erreur automatisés sur chaque passe",
+            en: "Valid programs and error cases automated across every compiler stage"
           }
         },
         {
-          value: "84% - 96%",
+          value: {
+            fr: "84-96 %",
+            en: "84-96%"
+          },
           label: {
             fr: "Couverture JaCoCo mesurée sur les composants principaux du compilateur",
-            en: "JaCoCo code coverage across the core compiler stages"
+            en: "JaCoCo code coverage across the core compiler components"
           }
         },
         {
-          value: "RSE",
+          value: {
+            fr: "Profilage",
+            en: "Profiling"
+          },
           label: {
-            fr: "Mesure du temps de compilation, des cycles d'exécution et des accès mémoire",
-            en: "Profiling of compile time, execution cycles, and memory access ratio"
+            fr: "Mesure des cycles d'exécution, accès mémoire et temps de compilation",
+            en: "Measurement of execution cycles, memory access ratio, and compile time"
           }
         }
       ],
@@ -664,31 +700,43 @@ export const projects = [
       },
       metrics: [
         {
-          value: "32-bit ARGB",
+          value: {
+            fr: "Rendu logiciel",
+            en: "Software Render"
+          },
           label: {
-            fr: "Rastérisation logicielle directe en mémoire avec composition alpha",
-            en: "Direct in-memory software rasterization with alpha compositing"
+            fr: "Tracé direct en mémoire 32 bits : segments, arcs, polygones concaves et alpha",
+            en: "Direct 32-bit pixel-buffer drawing for lines, arcs, concave polygons, and alpha"
           }
         },
         {
-          value: "Scanline",
+          value: {
+            fr: "Arbre de widgets",
+            en: "Widget Tree"
+          },
           label: {
-            fr: "Remplissage de polygones concaves, polylignes tous octants & arcs",
-            en: "Concave polygon scanline filling, all-octant polylines & arcs"
+            fr: "Architecture orientée objet en C : cadres, boutons en relief et fenêtres toplevel",
+            en: "Object-oriented design in C with frames, beveled buttons, and toplevel windows"
           }
         },
         {
-          value: "9 Ancres",
+          value: {
+            fr: "Placement relatif",
+            en: "Relative Layout"
+          },
           label: {
-            fr: "Placement géométrique combinant pixels absolus et ratios relatifs",
-            en: "Geometry layout combining absolute pixels and relative ratios"
+            fr: "Gestionnaire de géométrie combinant pixels fixes, ratios et 9 ancres",
+            en: "Geometry manager combining fixed pixel offsets, relative ratios, and 9 anchors"
           }
         },
         {
-          value: "Clipping",
+          value: {
+            fr: "C bas niveau",
+            en: "Low-Level C"
+          },
           label: {
-            fr: "Découpage rectangulaire récursif le long de l'arbre de widgets",
-            en: "Recursive rectangular viewport clipping down the widget tree"
+            fr: "Découpage récursif des conteneurs et gestion manuelle de la mémoire",
+            en: "Recursive container viewport clipping and manual heap memory management"
           }
         }
       ],
@@ -846,31 +894,43 @@ export const projects = [
       },
       metrics: [
         {
-          value: "Perlin + LOD",
+          value: {
+            fr: "Monde infini",
+            en: "Infinite World"
+          },
           label: {
-            fr: "Bruit fractal multi-octaves & monde infini découpé en chunks dynamiques",
-            en: "Multi-octave fractal noise & infinite world streaming with dynamic LOD chunks"
+            fr: "Bruit de Perlin multi-octaves et chunks dynamiques à niveaux de détail",
+            en: "Multi-octave Perlin noise with dynamic chunk streaming and adaptive LOD"
           }
         },
         {
-          value: "Érosion",
+          value: {
+            fr: "Érosion thermique",
+            en: "Thermal Erosion"
+          },
           label: {
-            fr: "Simulation d'érosion thermique régie par angle critique de talus",
-            en: "Thermal erosion simulation governed by critical talus angle"
+            fr: "Lissage itératif des falaises selon un angle critique de talus",
+            en: "Iterative cliff smoothing governed by a critical talus angle"
           }
         },
         {
-          value: "BFS",
+          value: {
+            fr: "Jouabilité",
+            en: "Playability"
+          },
           label: {
-            fr: "Détection sur graphe des zones connexes marchables & score de jouabilité",
-            en: "Graph-based connected walkable area detection & playability score"
+            fr: "Score combinant analyse des pentes et détection des zones marchables connexes",
+            en: "Score combining slope analysis with connected walkable-area detection"
           }
         },
         {
-          value: "10+ Vues",
+          value: {
+            fr: "Outils d'analyse",
+            en: "Analysis Tools"
+          },
           label: {
-            fr: "Modes de diagnostic temps réel dans l'Inspector & outils Editor dédiés",
-            en: "Live Inspector diagnostic modes & custom Unity Editor tools"
+            fr: "Courbes 2D, nappes 3D de sensibilité et répartition de végétation dans Unity",
+            en: "2D sensitivity curves, 3D response surfaces, and vegetation placement in Unity"
           }
         }
       ],

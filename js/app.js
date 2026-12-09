@@ -1288,14 +1288,15 @@ function populateCaseStudyModal(project) {
   }
 
   document.getElementById("modal-metrics").innerHTML = cs.metrics
-    .map(
-      (m) => `
+    .map((m) => {
+      const value = typeof m.value === "string" ? m.value : m.value[currentLang];
+      return `
         <div class="metric-tile">
-          <span class="metric-val">${escapeHtml(m.value)}</span>
+          <span class="metric-val">${escapeHtml(value)}</span>
           <span class="metric-lbl">${escapeHtml(m.label[currentLang])}</span>
         </div>
-      `
-    )
+      `;
+    })
     .join("");
 
   document.getElementById("modal-sections").innerHTML = cs.sections
