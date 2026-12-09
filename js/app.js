@@ -1395,6 +1395,7 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
   syncCardVideosPlayback();
   populateCaseStudyModal(project);
 
+  sheetLayer.classList.remove("is-closing");
   sheetLayer.classList.add("is-open");
   sheetLayer.setAttribute("aria-hidden", "false");
   setBackgroundInert(true);
@@ -1432,6 +1433,9 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
   syncModalVideosPlayback();
   syncCardVideosPlayback();
 
+  sheetLayer.classList.add("is-closing");
+  document.body.classList.remove("sheet-locked");
+
   const desktop = isDesktopModal();
   const targetY = desktop ? DESKTOP_CLOSED_OFFSET : getSheetHeight() + 32;
   sheetSpringY.animateTo(targetY, {
@@ -1440,9 +1444,8 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
     velocity: desktop ? 0 : releaseVelocity,
     onComplete: () => {
       if (!openProjectId) {
-        sheetLayer.classList.remove("is-open");
+        sheetLayer.classList.remove("is-open", "is-closing");
         sheetLayer.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("sheet-locked");
         appStage.style.transform = "";
       }
     }

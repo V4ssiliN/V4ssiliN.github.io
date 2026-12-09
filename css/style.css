@@ -1251,6 +1251,10 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
   visibility: visible;
 }
 
+.sheet-layer.is-closing {
+  pointer-events: none;
+}
+
 .sheet-scrim {
   position: fixed;
   inset: 0;
