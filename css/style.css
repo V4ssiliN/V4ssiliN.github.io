@@ -138,7 +138,6 @@ body {
 
 body.sheet-locked {
   overflow: hidden;
-  overscroll-behavior-y: contain;
 }
 
 img,
@@ -1252,9 +1251,8 @@ html[lang="en"] .chrome-nav-link .nav-label[data-lang-label="fr"] {
   visibility: visible;
 }
 
-.sheet-layer.is-closing,
-.sheet-layer.is-closing * {
-  pointer-events: none !important;
+.sheet-layer.is-closing {
+  pointer-events: none;
 }
 
 .sheet-scrim {

@@ -645,59 +645,17 @@ function renderProjects() {
 
   container.innerHTML = featuredHtml + regularHtml;
 
-  let lastTouchOpenAt = 0;
-
-  const bindCaseStudyTrigger = (el, getProjectId, { ignoreInteractive = false } = {}) => {
-    let tapPointerId = null;
-    let tapStartX = 0;
-    let tapStartY = 0;
-    let tapStartScrollY = 0;
-
-    el.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "touch" || !e.isPrimary || openProjectId) return;
-      if (ignoreInteractive && e.target.closest("a, button")) return;
-      tapPointerId = e.pointerId;
-      tapStartX = e.clientX;
-      tapStartY = e.clientY;
-      tapStartScrollY = window.scrollY;
-    });
-
-    el.addEventListener("pointercancel", (e) => {
-      if (e.pointerId === tapPointerId) tapPointerId = null;
-    });
-
-    el.addEventListener("pointerup", (e) => {
-      if (e.pointerId !== tapPointerId) return;
-      tapPointerId = null;
-      if (openProjectId) return;
-      if (ignoreInteractive && e.target.closest("a, button")) return;
-      const moved = Math.hypot(e.clientX - tapStartX, e.clientY - tapStartY);
-      const scrolled = Math.abs(window.scrollY - tapStartScrollY);
-      if (moved < 12 && scrolled < 4) {
-        lastTouchOpenAt = performance.now();
-        e.stopPropagation();
-        openCaseStudy(getProjectId(), el);
-      }
-    });
-
-    el.addEventListener("click", (e) => {
-      if (performance.now() - lastTouchOpenAt < 450) {
-        e.stopPropagation();
-        return;
-      }
-      if (ignoreInteractive && e.target.closest("a, button")) return;
-      if (!ignoreInteractive) e.stopPropagation();
-      openCaseStudy(getProjectId(), el);
-    });
-  };
-
   container.querySelectorAll(".js-open-case-study").forEach((btn) => {
-    bindCaseStudyTrigger(btn, () => btn.getAttribute("data-project-id"));
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCaseStudy(btn.getAttribute("data-project-id"), btn);
+    });
   });
 
   container.querySelectorAll("[data-showcase-id]").forEach((card) => {
-    bindCaseStudyTrigger(card, () => card.getAttribute("data-showcase-id"), {
-      ignoreInteractive: true
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      openCaseStudy(card.getAttribute("data-showcase-id"), card);
     });
   });
 
@@ -848,13 +806,6 @@ const sheetSpringY = new SpringValue(getModalClosedOffset(), (y) => {
     appStage.style.transform =
       progress > 0.002 ? `scale(${stageScale.toFixed(4)})` : "";
   } else {
-    appStage.style.transform = "";
-  }
-
-  if (!openProjectId && y >= maxH) {
-    sheetSpringY.stop();
-    sheetLayer.classList.remove("is-open", "is-closing");
-    sheetLayer.setAttribute("aria-hidden", "true");
     appStage.style.transform = "";
   }
 });
@@ -1454,16 +1405,12 @@ function openCaseStudy(projectId, triggerElement = null, { syncUrl = true } = {}
   if (body) body.scrollTop = 0;
 
   const closedOffset = getModalClosedOffset();
-  if (!wasAlreadyOpen) {
-    const startY =
-      sheetSpringY.value >= closedOffset * 0.95
-        ? closedOffset
-        : Math.max(0, sheetSpringY.value);
-    sheetSpringY.set(startY, 0);
+  if (!wasAlreadyOpen && sheetSpringY.value >= closedOffset * 0.95) {
+    sheetSpringY.set(closedOffset, 0);
   }
 
   const openResponse = isDesktopModal() ? 0.25 : 0.38;
-  sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse, velocity: 0 });
+  sheetSpringY.animateTo(0, { damping: 1.0, response: openResponse });
   if (isDesktopModal()) {
     sheetCard?.focus({ preventScroll: true });
   }
@@ -1491,11 +1438,10 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
 
   const desktop = isDesktopModal();
   const targetY = desktop ? DESKTOP_CLOSED_OFFSET : getSheetHeight() + 32;
-  const clampedVelocity = desktop ? 0 : Math.min(Math.max(releaseVelocity, 0), 1800);
   sheetSpringY.animateTo(targetY, {
     damping: 1.0,
-    response: desktop ? 0.18 : 0.28,
-    velocity: clampedVelocity,
+    response: desktop ? 0.18 : 0.3,
+    velocity: desktop ? 0 : releaseVelocity,
     onComplete: () => {
       if (!openProjectId) {
         sheetLayer.classList.remove("is-open", "is-closing");
@@ -1524,12 +1470,17 @@ function setupSheetGestures() {
   let hasPassedHysteresis = false;
 
   dragZone.addEventListener("pointerdown", (e) => {
-    if (isDesktopModal() || !openProjectId || !e.isPrimary) return;
+    if (isDesktopModal() || !openProjectId) return;
     if (e.target.closest("button")) return;
-    if (activePointerId !== null) return;
+    if (activePointerId !== null && dragZone.hasPointerCapture?.(activePointerId)) return;
 
     activePointerId = e.pointerId;
     isDraggingSheet = true;
+    try {
+      dragZone.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignorer si la capture échoue
+    }
 
     sheetSpringY.stop();
     grabStartY = e.clientY;
@@ -1540,7 +1491,7 @@ function setupSheetGestures() {
     tracker.addPoint(e.clientX, e.clientY);
   });
 
-  window.addEventListener("pointermove", (e) => {
+  dragZone.addEventListener("pointermove", (e) => {
     if (e.pointerId !== activePointerId) return;
     tracker.addPoint(e.clientX, e.clientY);
 
@@ -1558,6 +1509,14 @@ function setupSheetGestures() {
     if (e.pointerId !== activePointerId) return;
     activePointerId = null;
     isDraggingSheet = false;
+
+    try {
+      if (dragZone.hasPointerCapture?.(e.pointerId)) {
+        dragZone.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignorer
+    }
 
     if (!openProjectId) return;
 
@@ -1584,8 +1543,9 @@ function setupSheetGestures() {
     }
   };
 
-  window.addEventListener("pointerup", finishSheetDrag);
-  window.addEventListener("pointercancel", finishSheetDrag);
+  dragZone.addEventListener("pointerup", finishSheetDrag);
+  dragZone.addEventListener("pointercancel", finishSheetDrag);
+  dragZone.addEventListener("lostpointercapture", finishSheetDrag);
 }
 
 /* ==========================================================================
