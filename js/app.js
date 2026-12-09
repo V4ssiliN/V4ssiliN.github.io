@@ -801,11 +801,18 @@ const sheetSpringY = new SpringValue(getModalClosedOffset(), (y) => {
   sheetCard.style.transform = `translate3d(0, ${y}px, 0)`;
   sheetScrim.style.opacity = String(progress);
 
-  if (!prefersReducedMotion()) {
+  if (openProjectId && !prefersReducedMotion()) {
     const stageScale = 1 - progress * 0.024;
     appStage.style.transform =
       progress > 0.002 ? `scale(${stageScale.toFixed(4)})` : "";
   } else {
+    appStage.style.transform = "";
+  }
+
+  if (!openProjectId && y >= maxH) {
+    sheetSpringY.stop();
+    sheetLayer.classList.remove("is-open", "is-closing");
+    sheetLayer.setAttribute("aria-hidden", "true");
     appStage.style.transform = "";
   }
 });
@@ -1445,7 +1452,7 @@ function closeCaseStudy(releaseVelocity = 0, { syncUrl = true } = {}) {
   const clampedVelocity = desktop ? 0 : Math.min(Math.max(releaseVelocity, 0), 1800);
   sheetSpringY.animateTo(targetY, {
     damping: 1.0,
-    response: desktop ? 0.18 : 0.3,
+    response: desktop ? 0.18 : 0.22,
     velocity: clampedVelocity,
     onComplete: () => {
       if (!openProjectId) {
